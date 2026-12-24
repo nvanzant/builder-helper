@@ -9,7 +9,7 @@
     {
       "name": "ascension-builder-helper",
       "source": "./plugin",
-      "description": "Stage-by-stage guidance for first-time builders, from an idea to a safe launch."
+      "description": "A free guide that helps your coding agent build an app properly, rescue one that's stuck, or check it's safe to launch."
     }
   ]
 }

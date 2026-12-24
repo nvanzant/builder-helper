@@ -45,7 +45,9 @@ if (
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
   const file =
-    process.argv[2] === "broken" ? "./broken-rule.mjs" : "./rule.mjs";
+    (process.argv[2] ?? process.env.RULE) === "broken"
+      ? "./broken-rule.mjs"
+      : "./rule.mjs";
   const result = prove(await import(file));
   if (result.proved)
     console.log(

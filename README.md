@@ -1,16 +1,14 @@
+<a href="https://ascension.plus/builder"><img src="page/art/share.jpg" alt="Build something that lasts."></a>
+
 # Builder helper
 
-Free guidance that helps your own AI agent take you from an idea to a product people can safely use. You don't need to know how to code. Your agent does the engineering and checks its own work. You make the decisions that are yours, in everyday words. It works with any coding agent that can connect to an MCP server or read a web page.
-
-It covers choosing what to build, designing it, keeping costs under control, finding bugs, proving the rules that matter, checking safety before anyone else uses it, launching and growing.
+A free guide that helps your coding agent build your app properly, rescue one that's stuck, or check it's safe to launch. You don't need to know how to code. You make the decisions, and your agent does the engineering and shows you what it tried.
 
 ## Use it
 
-**Any coding agent, nothing to install.** Open [ascension.plus/builder](https://ascension.plus/builder), copy the message and paste it into your coding agent, such as Claude Code or Codex. An ordinary chat can talk through your idea, but it can't build, test or repair it.
+Go to **[ascension.plus/builder](https://ascension.plus/builder)**, copy a message and paste it into a coding agent such as Claude Code or Codex. There is nothing to install.
 
-**Already stuck?** The same page has a second message for an app that's broken, going in circles or scary to launch.
-
-**Connect the helper.** Add this address as a remote MCP server (Streamable HTTP, no sign-in):
+**Or connect it,** so your agent can look things up as it works. Add this address as an MCP server. There's nothing to sign in to.
 
 ```
 https://ascension.plus/mcp
@@ -22,64 +20,42 @@ In Claude Code:
 claude mcp add --transport http builder-helper https://ascension.plus/mcp
 ```
 
-**Run it yourself.** You need Node 22.12 or newer.
-
-```sh
-npm ci --ignore-scripts
-claude mcp add --transport stdio builder-helper -- node "/absolute/path/to/builder-helper/server.mjs"
-```
-
-**Claude plugin.** The `plugin` folder holds a skill with the full guide, the launch check and the connection above. In Claude Code:
+**Or add the Claude Code plugin,** which holds the whole guide and works offline.
 
 ```sh
 claude plugin marketplace add nvanzant/builder-helper
 claude plugin install ascension-builder-helper@ascension-plus
 ```
 
-## What it can do
+## What's inside
 
-| Tool | What it returns |
-| --- | --- |
-| `guide_me` | Guidance for one stage, such as `start`, `rescue`, `design`, `prove`, `safety` or `launch` |
-| `read_guide` | One chapter in depth, with links to primary sources |
-| `find_tools` | Matching tools from a curated catalog, for a general term such as "weather" |
+- **[The guide](start.md).** One page that sets the rules, and [short parts](guide) for rescue, ideas, design, building, proof, safety, launch, growth, costs, payments and AI.
+- **[The launch check](ready.mjs).** Runs a project's own rules, click-throughs and eight safety checks, then says READY or NOT READY. A missing, failed or skipped check means not ready. It needs only Node.js and sends nothing anywhere.
+- **[The practice shop](example).** One rule proved for every order of events, then clicked through in a real browser. It includes a broken version, so you can watch both checks catch it.
 
-All three only read built-in text. The helper can't see your files, browse the web, change anything or spend money.
+## What it can't do
 
-## Check that a product is ready
+Passing the checks lowers the risk. It doesn't prove a product is secure, and this isn't legal, financial or security advice.
 
-`ready.mjs` runs a project's proofs, click-throughs and eight safety checks, and prints READY or NOT READY in plain words. A missing, failed or skipped check blocks launch. It has no dependencies and sends nothing anywhere. It runs commands from your project, so read `launch-check.json` first.
+The connection has one tool, `guide`, which returns one part of the guide. It can't see your files, change anything or spend money. It receives only the name of the part, and we don't save it. Here is the [privacy policy](https://ascension.plus/privacy).
 
-```sh
-node ready.mjs --start
-node ready.mjs
-```
+## Work on it
 
-It can't tell whether a test is a good one. Passing lowers the risk, and doesn't prove a product is secure.
-
-## See a rule proved
-
-The [example](example) folder holds a tiny shop. One command proves its refund rule for every order of events, then clicks through the page in a real browser. It also includes a broken version, so you can watch both checks catch it.
-
-## Privacy
-
-The hosted address receives the stage name, chapter name or search term your agent sends. It doesn't save them. Don't send personal details, customer data or passwords. See the [privacy policy](https://ascension.plus/privacy).
-
-## Limits
-
-The guidance is general. It isn't legal, financial or security advice, and passing its safety checks doesn't prove a product is secure. Prices and rules change, so check the linked sources.
-
-## Develop
+You need Node.js 22.12 or newer.
 
 ```sh
 npm ci --ignore-scripts
+npm run build      # after changing start.md, guide/ or ready.mjs
 npm test
+npm run preview    # the page, the guide and the MCP address on your computer
+npm run links      # every outside link still answers
+npm run live       # ascension.plus matches this folder
 ```
 
-`start.md` holds the stages, `chapters.json` the chapters and `tools.mjs` the catalog. After editing `start.md`, run `npm run sync` to update the copies in `guide.json` and the plugin.
+The words live in `start.md` and `guide/`. Everything else is made from them. Parts never change name and never disappear, because people keep these addresses in their projects.
 
-## Support
+## Help
 
-The helper is free. For hands-on help, Ascension Plus offers private consulting at US$160 an hour: contact@ascension.plus.
+Rather build it with someone? Private help from Ascension Plus is US$160 an hour: contact@ascension.plus.
 
-MIT licensed. © 2026 Ascension Plus Consulting Inc.
+[MIT license](LICENSE). The Ascension Plus name and logo aren't part of it.

@@ -52,15 +52,15 @@ export function review(plan, { run = runCommand, now = Date.now() } = {}) {
     if (!item || typeof item !== "object")
       return fail("Nobody has checked this.");
     if (text(item.notNeeded))
-      return confirm.push(
-        `${label}. Skipped because: ${item.notNeeded.trim()}`,
-      );
+      return confirm.push({ label, why: `Not needed: ${item.notNeeded.trim()}` });
     if (text(item.check)) {
       if (empty.test(item.check))
         return fail("The check doesn't test anything.");
       if (!seenCommands.has(item.check))
-        seenCommands.set(item.check, run(item.check));
-      const { code, output } = seenCommands.get(item.check);
+        seenCommands.set(item.check, { ...run(item.check), times: 0 });
+      const result = seenCommands.get(item.check);
+      result.times += 1;
+      const { code, output } = result;
       // Test tools color their output, which would hide the words looked for here.
       // eslint-disable-next-line no-control-regex
       const plain = output.replace(/\x1b\[[0-9;]*m/g, "");
@@ -68,15 +68,16 @@ export function review(plan, { run = runCommand, now = Date.now() } = {}) {
       if (skipped.test(plain))
         return fail("Part of the check was skipped.", plain);
       if (nothingRan.test(plain)) return fail("The check ran no tests.", plain);
-      return passed.push(label);
+      return passed.push({ label });
     }
     if (mode === "seen" && text(item.tried) && text(item.saw)) {
       const age = now - Date.parse(item.on);
       if (!(age >= -day && age <= 7 * day))
         return fail("This was not checked in the last seven days.");
-      return confirm.push(
-        `${label}. Tried: ${item.tried.trim()} Saw: ${item.saw.trim()}`,
-      );
+      return confirm.push({
+        label,
+        why: `Tried: ${item.tried.trim()} Saw: ${item.saw.trim()}`,
+      });
     }
     fail("Nobody has checked this.");
   }
@@ -99,31 +100,39 @@ export function review(plan, { run = runCommand, now = Date.now() } = {}) {
     plan.journeys,
     "name",
     "Click-throughs in a real browser",
-    (journey) => `Clicked through: ${journey}`,
+    (journey) => `Customer journey: ${journey}`,
   );
   for (const [id, [label, mode]] of Object.entries(safety))
     check(label, plan.safety?.[id], mode);
+  // One command can't honestly vouch for everything, so say when it does.
+  for (const [command, { times }] of seenCommands)
+    if (times > 3)
+      confirm.push({
+        label: `One check stands for ${times} different things`,
+        why: `It is "${command}". Ask to see each of them fail once on purpose.`,
+      });
   return { ready: failed.length === 0, passed, failed, confirm };
 }
 
 export function report({ ready, passed, failed, confirm }) {
   const lines = [
-    ready ? "READY, once you agree with the notes below" : "NOT READY",
+    !ready ? "NOT READY" : confirm.length ? "READY, if you agree with the notes" : "READY",
   ];
-  if (ready && !confirm.length) lines[0] = "READY";
-  const section = (title, items) =>
-    items.length &&
-    lines.push("", title, ...items.map((item) => `  - ${item}`));
-  section(
-    "Fix these first",
-    failed.map(({ label, why }) => `${label}. ${why}`),
-  );
-  section("Not tested here. Do you agree with each one?", confirm);
-  section("Passed just now", passed);
+  const section = (title, mark, items) => {
+    if (!items.length) return;
+    lines.push("", title);
+    for (const { label, why } of items) {
+      lines.push(`  ${mark} ${label}`);
+      if (why) lines.push(`    ${why}`);
+    }
+  };
+  section("Fix these", "✗", failed);
+  section("For you to judge", "?", confirm);
+  section("Passed just now", "✓", passed);
   lines.push(
     "",
     "This covers only the version tested here. Run it again after any change, and",
-    "after connecting real payments or moving online.",
+    "after connecting real payments or going online.",
     "Passing lowers the risk. It doesn't prove the product is secure.",
   );
   return lines.join("\n");

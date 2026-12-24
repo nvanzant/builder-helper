@@ -1,5 +1,0 @@
-{
-  "mcpServers": {
-    "builder-helper": { "type": "http", "url": "https://ascension.plus/mcp" }
-  }
-}

@@ -1,0 +1,373 @@
+:root {
+  --paper: #e4dfd3;
+  --ink: #1e1c18;
+  --pale: #59544a;
+  --rust: #a03f12;
+  --rule: #1e1c1826;
+  --edge: max(5.5%, (100% - 1296px) / 2);
+  --gap: clamp(80px, 9vw, 136px);
+  --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--paper) url("/builder-art/paper.webp") 0 0 / 512px;
+  color: var(--ink);
+  font: 18px/1.5 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.012em;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+h1,
+h2 {
+  font-weight: 500;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-decoration-color: var(--rust);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+button,
+summary {
+  cursor: pointer;
+}
+
+/* The canvas lights the paper when it can. */
+.cover {
+  padding-inline: var(--edge);
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-block: 48px 56px;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  /* It fades into the paper below, so there is only one sheet. */
+  -webkit-mask-image: linear-gradient(#000 66%, #0000);
+  mask-image: linear-gradient(#000 66%, #0000);
+}
+.lit canvas {
+  opacity: 1;
+  transition: opacity 0.6s;
+}
+.brand {
+  display: inline-block;
+}
+.brand svg {
+  width: 190px;
+  height: auto;
+  display: block;
+}
+h1 {
+  /* The stem of the B lines up with the text below it. */
+  margin: auto 0 auto -0.07em;
+  padding: 40px 0 48px;
+  font-size: min(11.3vw, 19svh, 166px);
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+}
+h1 span {
+  color: var(--rust);
+  display: block;
+  margin-left: 0.06em;
+}
+/* The canvas presses these same letters into the paper. */
+.lit h1,
+.lit h1 span {
+  color: transparent;
+}
+.lit h1::selection,
+.lit h1 ::selection {
+  color: transparent;
+  background: #a03f1240;
+}
+.begin {
+  display: grid;
+  grid-template-columns: 1fr 296px 296px;
+  gap: 32px 44px;
+  align-items: start;
+}
+.begin > p {
+  max-width: 21em;
+  font-size: 19px;
+  line-height: 1.45;
+}
+.way h2 {
+  font-size: 25px;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+button {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 14px;
+  padding: 12px 18px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: none;
+  color: var(--ink);
+  font: 500 17px/1.2 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.015em;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+button:active {
+  background: var(--rust);
+}
+.said {
+  min-height: 42px;
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+section {
+  margin-inline: var(--edge);
+  padding-block: var(--gap);
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 32px 8%;
+}
+section + section {
+  border-top: 1px solid var(--rule);
+}
+section > h2,
+footer h2 {
+  max-width: 9em;
+  font-size: clamp(36px, 4.2vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.052em;
+}
+.lead {
+  font-size: clamp(20px, 1.75vw, 25px);
+  line-height: 1.42;
+  letter-spacing: -0.022em;
+  margin-bottom: 36px;
+}
+details {
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 20px;
+}
+details:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0;
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: "+";
+  color: var(--rust);
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 300;
+}
+[open] > summary::after {
+  content: "–";
+}
+summary:hover {
+  color: var(--rust);
+}
+details p {
+  max-width: 36em;
+  margin-bottom: 1em;
+}
+details > :last-child {
+  margin-bottom: 30px;
+}
+pre {
+  font: 14px/1.65 var(--mono);
+  letter-spacing: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+code {
+  font: 0.88em var(--mono);
+  letter-spacing: 0;
+}
+figure strong {
+  display: block;
+  font-size: clamp(44px, 5.4vw, 76px);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  color: var(--rust);
+}
+h3 {
+  margin: 30px 0 6px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--pale);
+}
+li {
+  position: relative;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+  padding: 11px 0 11px 30px;
+  line-height: 1.35;
+}
+li::before {
+  position: absolute;
+  left: 2px;
+  font-family: Arial, sans-serif;
+}
+.no li::before {
+  content: "✗";
+  color: var(--rust);
+}
+.yes li::before {
+  content: "✓";
+  color: #2f5a41;
+}
+figcaption {
+  margin-top: 20px;
+  font-size: 15px;
+  color: var(--pale);
+}
+
+footer {
+  margin-inline: var(--edge);
+  border-top: 1px solid var(--rule);
+  padding-block: var(--gap) 28px;
+}
+footer h2 {
+  max-width: none;
+}
+footer > p {
+  margin-top: 20px;
+  font-size: clamp(19px, 1.6vw, 23px);
+}
+.small {
+  margin-top: var(--gap);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.small nav {
+  display: flex;
+  gap: 26px;
+}
+.small a {
+  text-decoration: none;
+  padding: 6px 0;
+  margin: -6px 0;
+}
+.small a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--ink);
+}
+
+@media (max-width: 960px) {
+  .begin {
+    grid-template-columns: 1fr 1fr;
+  }
+  .begin > p {
+    grid-column: 1 / -1;
+  }
+  section {
+    grid-template-columns: 100%;
+  }
+}
+@media (max-width: 600px) {
+  body {
+    font-size: 17px;
+  }
+  .cover {
+    padding-block: 30px 32px;
+  }
+  .brand svg {
+    width: 164px;
+  }
+  h1 {
+    font-size: min(17.2vw, 104px);
+    padding-block: 26px;
+  }
+  .begin {
+    grid-template-columns: 100%;
+    gap: 20px;
+  }
+  .begin > p {
+    font-size: 18px;
+  }
+  button {
+    margin-top: 10px;
+  }
+  .said {
+    min-height: 0;
+  }
+  .said:empty {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  canvas {
+    display: none;
+  }
+  .lit h1,
+  .lit h1 span {
+    color: CanvasText;
+  }
+}
+@media print {
+  canvas {
+    display: none;
+  }
+  body,
+  .lit h1,
+  .lit h1 span {
+    color: #000;
+    background: none;
+  }
+}

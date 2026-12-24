@@ -1,8 +1,8 @@
 {
   "name": "ascension-builder-helper",
   "displayName": "Ascension Builder Helper",
-  "version": "0.4.0",
-  "description": "Stage-by-stage guidance for first-time builders, from an idea to a safe launch.",
+  "version": "1.0.0",
+  "description": "A free guide that helps your coding agent build an app properly, rescue one that's stuck, or check it's safe to launch.",
   "author": {
     "name": "Ascension Plus Consulting Inc.",
     "url": "https://ascension.plus"

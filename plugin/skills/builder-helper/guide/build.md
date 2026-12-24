@@ -1,0 +1,15 @@
+# Build
+
+Say in two or three sentences what you'll build and what they'll be able to do with it. Ask if you should start.
+
+**Set up quietly.** Use a private repository with saved versions. Choose the simplest tools that do the whole job, that are widely used, and that you can test here. Write a short `AGENTS.md` with the goal, how to run it, how to test it and what needs their yes. Start `PROGRESS.md`. Keep keys out of the code, and keep the test copy and the live version apart from the first day. Before you choose anything that charges, read [costs](costs.md).
+
+**If there is already a project,** get it running untouched first. Read its instructions and keep its tools.
+
+**Finish one journey at a time.** Start with a simple version they can click. Write a test that fails, make it pass, then try the journey yourself in a real browser. Check what was saved as well as what the screen says. Save a version. Let them try it before you start the next one.
+
+**When something breaks,** make it happen again with made-up data and write a test that fails because of it. Then fix the cause. Look hardest at the places people forget: pressing twice, a slow or lost connection, going back, opening an old link, two people at once, and someone who shouldn't be allowed.
+
+**Look at your own work as a stranger would.** Read every change before you save it. Remove what isn't needed.
+
+Run the quick tests as you go. Keep the slow, complete ones for [prove](prove.md) and [safety](safety.md), when real people are about to use it.

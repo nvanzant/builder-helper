@@ -1,0 +1,32 @@
+{
+  "rules": [
+    {
+      "never": "a refunded customer gets the download back",
+      "check": "node prove.mjs"
+    }
+  ],
+  "journeys": [
+    {
+      "name": "pay, reload and download",
+      "check": "npx playwright test -g \"pays and gets\""
+    },
+    {
+      "name": "pay the wrong amount",
+      "check": "npx playwright test -g \"wrong amount\""
+    },
+    {
+      "name": "refund, then a late payment message",
+      "check": "npx playwright test -g \"late payment\""
+    }
+  ],
+  "safety": {
+    "other-people": { "notNeeded": "It has no accounts." },
+    "signed-out": { "notNeeded": "It has no accounts." },
+    "keys": { "notNeeded": "It uses no keys." },
+    "typed-code": { "notNeeded": "It has nowhere to type." },
+    "packages": { "check": "npm audit" },
+    "tricked-ai": { "notNeeded": "It has no AI." },
+    "bills": { "notNeeded": "It only runs on your computer." },
+    "undo": { "notNeeded": "It saves nothing." }
+  }
+}

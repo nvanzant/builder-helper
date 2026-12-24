@@ -1,7 +1,7 @@
 // Public, read-only MCP endpoint for hosts that use web-standard handlers.
 // No sign-in, storage or credentials, so any origin may call it.
 import { createMcpHandler } from "@modelcontextprotocol/server";
-import { createGuideServer } from "./guide-server.mjs";
+import { createGuideServer } from "./guide.mjs";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -9,7 +9,7 @@ const cors = {
   "Access-Control-Allow-Headers":
     "Accept, Content-Type, Mcp-Method, Mcp-Name, Mcp-Protocol-Version",
 };
-const handler = createMcpHandler(() => createGuideServer().server, {
+const handler = createMcpHandler(() => createGuideServer(), {
   maxRequestBodySize: 16384,
   // Never log request content.
   onerror: () => console.error("MCP request error"),

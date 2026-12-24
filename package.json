@@ -1,14 +1,18 @@
 {
   "name": "builder-helper",
-  "version": "0.4.0",
+  "version": "1.0.0",
   "private": true,
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=22.12" },
   "scripts": {
     "start": "node server.mjs",
-    "sync": "node sync.mjs",
-    "test": "node --test"
+    "preview": "node page/preview.mjs",
+    "build": "node build.mjs",
+    "site": "node build.mjs",
+    "test": "node --test *.test.mjs",
+    "links": "node links.mjs",
+    "live": "node live.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0",
@@ -16,6 +20,7 @@
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "2.6.0",
-    "@modelcontextprotocol/sdk": "1.32.3"
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "esbuild": "0.28.2"
   }
 }

@@ -28,7 +28,7 @@ test("ready only when everything passes, and hand checks are shown for agreement
   const result = review(good(), { run, now });
   assert.equal(result.ready, true);
   assert.equal(result.confirm.length, 2);
-  assert.match(report(result), /^READY, once you agree/);
+  assert.match(report(result), /^READY, if you agree/);
 });
 test("each missing safety check, rule or journey blocks launch", () => {
   for (const id of Object.keys(safety)) {
@@ -69,6 +69,12 @@ test("hand checks expire and can't replace a check that must run", () => {
   const reason = good();
   reason.safety["tricked-ai"] = { notNeeded: "The product has no AI." };
   assert.match(report(review(reason, { run, now })), /no AI/);
+});
+test("one command standing in for many checks is pointed out", () => {
+  const plan = good();
+  for (const id of ["other-people", "signed-out", "keys", "typed-code"])
+    plan.safety[id] = { check: "npm test" };
+  assert.match(report(review(plan, { run, now })), /stands for 4 different/);
 });
 test("the command works in a real project", () => {
   const cwd = mkdtempSync(join(tmpdir(), "ready-"));

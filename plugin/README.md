@@ -1,11 +1,13 @@
 # Ascension Builder Helper
 
-Helps people with little or no coding experience plan, build, check and launch a product with Claude. It adds one skill holding a stage-by-stage guide, and connects to a free read-only server with deeper chapters and a catalog of tools.
+Helps someone who doesn't code build an app properly with Claude, rescue one that's broken or stuck, or check it's safe to launch.
 
-The skill asks one question at a time, shows a mockup before writing code, and runs safety checks before anyone else uses the product. Claude handles the technical work in a test copy, proves the rules that matter, clicks through the product in a browser and reports in plain words. It asks before it starts building, and again before spending money, contacting anyone, using real data or going public.
+It adds one skill, which holds the whole guide and works offline. Claude does the engineering in a test copy with made-up data, and brings the person only the decisions that are theirs. It asks before it spends money, contacts anyone, uses real people's information, deletes anything or puts anything online. It keeps a plain-language `PROGRESS.md` in the project, so a new chat can carry on.
 
-The skill folder includes `ready.mjs`, a launch check Claude can copy into your project. It runs the test commands listed in your own `launch-check.json`, prints READY or NOT READY, and sends nothing anywhere.
+Before launch, Claude can copy `ready.mjs` into the project. It runs the commands listed in the project's own `launch-check.json`, prints READY or NOT READY, and sends nothing anywhere.
 
-Claude also keeps a plain-language `PROGRESS.md` in your project so a new chat can continue the work.
+Nothing leaves your computer except what Claude itself sends. Privacy policy: https://ascension.plus/privacy
 
-The server at `https://ascension.plus/mcp` needs no sign-in. It receives only a stage name, chapter name or general search term, and doesn't save them. Privacy policy: https://ascension.plus/privacy
+```
+/plugin install ascension-builder-helper --marketplace nvanzant/builder-helper
+```
