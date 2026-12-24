@@ -4,7 +4,12 @@ An AI feature can give a different answer each time, so passing once proves litt
 
 **Check what happened, not what it said.** If it says "booked," look for exactly one booking, for the right person. The reply can be right while the record is wrong.
 
-**Collect real failures.** Start with about twenty cases: ordinary ones, unclear ones, ones it should refuse, hostile ones, and ones where a tool is down. For each, write down what should happen and what must never happen. Keep a few aside that you don't use while making changes. Remove personal details.
+**Collect real failures.** Start with about twenty cases: ordinary ones, unclear ones, ones it should refuse, hostile ones, and ones where a tool is down. For each, write down what should happen and what must never happen. Keep a few aside that you don't use while making changes. Remove personal details. One case looks like this:
+
+> **They say:** "Move my lesson to Friday." They have two lessons booked.
+> **Should happen:** it asks which one, and changes nothing yet.
+> **Must never happen:** it moves both, guesses, or says "done" without a change.
+> **Check:** the bookings table is the same as before.
 
 **Run each case several times.** Fourteen passes out of fifteen sounds good until the one failure is a double charge. Any private information shown to the wrong person, or any action nobody approved, blocks launch.
 
