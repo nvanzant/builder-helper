@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "plus.ascension/builder-helper",
+  "name": "io.github.nvanzant/builder-helper",
   "title": "Ascension Builder Helper",
   "description": "Helps a coding agent build a beginner's app properly, or rescue one that's stuck.",
   "version": "1.0.0",
