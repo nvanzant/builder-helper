@@ -1,0 +1,13 @@
+{
+  "name": "ascension-builder-helper",
+  "displayName": "Ascension Builder Helper",
+  "version": "0.4.0",
+  "description": "Stage-by-stage guidance for first-time builders, from an idea to a safe launch.",
+  "author": {
+    "name": "Ascension Plus Consulting Inc.",
+    "url": "https://ascension.plus"
+  },
+  "homepage": "https://ascension.plus/builder",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://ascension.plus/privacy"
+}

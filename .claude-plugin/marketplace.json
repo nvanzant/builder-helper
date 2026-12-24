@@ -1,0 +1,15 @@
+{
+  "name": "ascension-plus",
+  "description": "Free tools from Ascension Plus for building products safely with AI.",
+  "owner": {
+    "name": "Ascension Plus Consulting Inc.",
+    "url": "https://ascension.plus"
+  },
+  "plugins": [
+    {
+      "name": "ascension-builder-helper",
+      "source": "./plugin",
+      "description": "Stage-by-stage guidance for first-time builders, from an idea to a safe launch."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "builder-helper-example",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "start": "node app.mjs",
+    "prove": "node prove.mjs",
+    "click": "playwright test",
+    "check": "node prove.mjs && playwright test"
+  },
+  "devDependencies": { "@playwright/test": "1.66.1" }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "plus.ascension/builder-helper",
+  "title": "Ascension Builder Helper",
+  "description": "Free guidance that helps any AI agent take a beginner from an idea to a safe launch.",
+  "version": "0.4.0",
+  "websiteUrl": "https://ascension.plus/builder",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ascension.plus/mcp"
+    }
+  ]
+}
