@@ -16,9 +16,9 @@ export function createGuideServer() {
     {
       title: "Read the builder's guide",
       description:
-        "Returns one part of a guide for coding agents helping someone who doesn't code to build, repair or launch a product. Read start first. Use rescue when something they built is broken or stuck, and safety before anyone else uses it. Send only the name of the part. Nothing about the person or their project is needed.",
+        "Returns one part of a written guide to building, repairing and launching software safely, for people who don't code. Useful when a beginner wants to build an app, website or tool, when something they built is broken or stuck, or before other people start using it. The start part is the overview and lists the rest. The only input is the name of a part. Nothing about the person or their project is needed.",
       inputSchema: z.object({
-        part: z.enum(parts).describe("The part to read. Begin with start."),
+        part: z.enum(parts).describe("The part to return. start is the overview."),
       }),
       annotations: {
         title: "Read the builder's guide",

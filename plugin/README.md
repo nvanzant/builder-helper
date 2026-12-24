@@ -6,8 +6,17 @@ It adds one skill, which holds the whole guide and works offline. Claude does th
 
 Before launch, Claude can copy `ready.mjs` into the project. It runs the commands listed in the project's own `launch-check.json`, prints READY or NOT READY, and sends nothing anywhere.
 
-Nothing leaves your computer except what Claude itself sends. Privacy policy: https://ascension.plus/privacy
+The plugin has no server, hooks or trackers, and sends nothing itself. Its pages mention https://ascension.plus, where the same guide is published. Privacy policy: https://ascension.plus/privacy
 
 ```
-/plugin install ascension-builder-helper --marketplace nvanzant/builder-helper
+/plugin marketplace add nvanzant/builder-helper
+/plugin install ascension-builder-helper@ascension-plus
 ```
+
+## Try it
+
+- "I want an app that lets my clients book and pay a deposit. Help me build it."
+- "I made an app with AI and I'm scared to launch it. Check it for me."
+- "My app broke and I don't know why. Help me fix it safely."
+
+Questions or problems: contact@ascension.plus
